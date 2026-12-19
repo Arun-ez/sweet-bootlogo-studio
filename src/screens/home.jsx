@@ -1,7 +1,7 @@
 import { AsciiReveal } from "ascii-reveal";
 import { useEffect, useMemo, useState } from "react";
 import { SweetBootLogoEngine } from "../services/sweet_bootlogo_engine";
-import { ImageDownIcon, ImagePlusIcon } from "lucide-react";
+import { FileArchiveIcon, FileDownIcon, ImageDownIcon, ImagePlusIcon } from "lucide-react";
 
 const presets = [
     {
@@ -183,7 +183,7 @@ const Home = () => {
 
             <aside className="flex flex-col flex-1 lg:sticky top-0 h-auto lg:h-screen border-b lg:border-r  bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] bg-size-[24px_24px] bg-fixed">
 
-                <div className="bg-bg-primary border-b px-6 py-4 flex justify-between items-center">
+                <div className="bg-bg-primary border-b p-6 flex flex-wrap gap-4 justify-between items-center">
 
                     <h1> Bootlogo Studio </h1>
 
@@ -191,15 +191,17 @@ const Home = () => {
                         <button
                             disabled={downloading}
                             onClick={onDownloadBinary}
-                            className="bg-blue-500 px-4 py-1.5 rounded-full text-sm"
+                            className="bg-blue-500 px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-1.5"
                         >
+                            <FileDownIcon className="size-4" />
                             logo.img
                         </button>
                         <button
                             disabled={downloading}
                             onClick={onDownloadFlashableZip}
-                            className="bg-blue-500 px-4 py-1.5 rounded-full text-sm"
+                            className="bg-blue-500 px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-1.5"
                         >
+                            <FileArchiveIcon className="size-4" />
                             Flashable Zip
                         </button>
                     </div>
