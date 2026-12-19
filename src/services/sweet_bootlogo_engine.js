@@ -12,9 +12,9 @@ class SweetBootLogoEngine {
 
         SLOTS: {
             LOGO_LOCKED: 0,
-            LOGO_UNLOCKED: 1,
-            FASTBOOT: 2,
-            SYSTEM_DESTROYED: 3,
+            FASTBOOT: 1,
+            LOGO_UNLOCKED: 2,
+            SYSTEM_DESTROYED: 3
         },
     };
 
@@ -57,13 +57,6 @@ class SweetBootLogoEngine {
             bootData
         );
 
-        // Unlocked logo.
-        this.replaceBitmap(
-            working,
-            bitmaps[this.CONFIG.SLOTS.LOGO_UNLOCKED],
-            bootData
-        );
-
         // Fastboot logo.
         this.replaceBitmap(
             working,
@@ -71,6 +64,12 @@ class SweetBootLogoEngine {
             fastbootData
         );
 
+        // Unlocked logo.
+        this.replaceBitmap(
+            working,
+            bitmaps[this.CONFIG.SLOTS.LOGO_UNLOCKED],
+            bootData
+        );
         // SYSTEM_DESTROYED remains untouched.
 
         return new Blob([working], {
