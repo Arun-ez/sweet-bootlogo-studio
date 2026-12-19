@@ -10,7 +10,7 @@ const presets = [
     {
         name: 'Google',
         key: 'google'
-    },
+    }
 ]
 
 const Home = () => {
