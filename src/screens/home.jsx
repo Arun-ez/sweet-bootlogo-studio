@@ -103,9 +103,9 @@ const Home = () => {
 
                 URL.revokeObjectURL(url);
 
-                if (image.width !== 1080 || image.height !== 2400) {
+                if (image.width !== SweetBootLogoEngine.CONFIG.WIDTH || image.height !== SweetBootLogoEngine.CONFIG.HEIGHT) {
                     toast.error(
-                        `Invalid dimensions. Expected 1080 × 2400, got ${image.width} × ${image.height}.`
+                        `Invalid dimensions. Expected ${SweetBootLogoEngine.CONFIG.WIDTH} × ${SweetBootLogoEngine.CONFIG.HEIGHT}, got ${image.width} × ${image.height}.`
                     );
                     return;
                 }
