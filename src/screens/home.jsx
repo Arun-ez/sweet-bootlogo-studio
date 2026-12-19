@@ -223,7 +223,7 @@ const Home = () => {
     )
 
     return (
-        <div className="mx-auto flex flex-col lg:flex-row">
+        <div className="flex flex-col lg:flex-row">
 
             <aside className="flex flex-col flex-1 lg:sticky top-0 h-auto lg:h-screen border-b lg:border-r bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] bg-size-[20px_20px] bg-fixed">
 
@@ -335,6 +335,12 @@ const Home = () => {
             </aside>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6 p-6 w-full lg:w-100 auto-rows-min">
+
+                <p className="text-xs text-neutral-400 leading-relaxed p-3 bg-bg-secondary rounded-2xl col-span-1 sm:col-span-2 lg:col-span-1">
+                    <span className="text-neutral-200 font-medium">Disclaimer: </span>
+                    This tool is provided as-is. Use it at your own risk.
+                    Always keep a backup of your original logo partition.
+                </p>
 
                 <h2 className="text-xl font-semibold leading-6 col-span-1 sm:col-span-2 lg:col-span-1"> Community Creations </h2>
 
