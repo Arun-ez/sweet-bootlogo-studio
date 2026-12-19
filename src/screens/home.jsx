@@ -1,9 +1,10 @@
+import JSZip from 'jszip';
+import { toast } from "sonner";
 import { AsciiReveal } from "ascii-reveal";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { community_creations } from "../data/community-creations";
 import { SweetBootLogoEngine } from "../services/sweet_bootlogo_engine";
 import { FileArchiveIcon, FileDownIcon, ImageDownIcon, ImagePlusIcon } from "lucide-react";
-import { toast } from "sonner";
 
 const Home = () => {
 
@@ -161,25 +162,51 @@ const Home = () => {
 
         toast.promise(
             (async () => {
+                const blob = await SweetBootLogoEngine.generate(
+                    boot,
+                    fastboot
+                );
 
-                const blob = await SweetBootLogoEngine.generate(boot, fastboot);
+                const response = await fetch('/bin/flashable.zip');
 
-                const file = new File(
-                    [blob],
-                    'logo.img',
+                if (!response.ok) throw new Error('Failed to load flashable ZIP template.');
+
+                const template = await response.blob();
+
+                const zip = await JSZip.loadAsync(template);
+
+                zip.file('logo.img', blob);
+
+                const output = await zip.generateAsync(
                     {
-                        type: blob.type
+                        type: 'blob',
+                        compression: 'DEFLATE',
+                        compressionOptions: { level: 6 }
                     }
                 );
+
+                const url = URL.createObjectURL(output);
+
+                const link = document.createElement('a');
+
+                link.href = url;
+                link.download = 'sweet-boot-logo-flashable.zip';
+
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+
+                URL.revokeObjectURL(url);
+
             })(),
             {
-                loading: "Generating...",
-                success: "Download started",
-                error: (error) => error.message || "Failed to generate",
+                loading: 'Generating...',
+                success: 'Download started',
+                error: (error) => error.message || 'Failed to generate',
                 finally: () => downloading.current = false
             }
         );
-    }
+    };
 
     const download = (source, name) => {
         const link = document.createElement("a");
