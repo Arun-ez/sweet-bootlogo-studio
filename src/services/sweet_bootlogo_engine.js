@@ -285,7 +285,6 @@ class SweetBootLogoEngine {
             );
         }
 
-        const view = new DataView(buffer);
         const bytes = new Uint8Array(buffer);
 
         const start = bitmap.offset + bitmap.pixelOffset;

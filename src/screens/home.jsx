@@ -1,20 +1,8 @@
 import { AsciiReveal } from "ascii-reveal";
 import { useEffect, useMemo, useState } from "react";
+import { community_creations } from "../data/community-creations";
 import { SweetBootLogoEngine } from "../services/sweet_bootlogo_engine";
 import { FileArchiveIcon, FileDownIcon, ImageDownIcon, ImagePlusIcon } from "lucide-react";
-
-const presets = [
-    {
-        name: 'Default',
-        key: 'default',
-        creator: 'Studio'
-    },
-    {
-        name: 'Google',
-        key: 'google',
-        creator: 'ArunEz'
-    }
-]
 
 const Home = () => {
 
@@ -181,7 +169,7 @@ const Home = () => {
     return (
         <div className="mx-auto flex flex-col lg:flex-row">
 
-            <aside className="flex flex-col flex-1 lg:sticky top-0 h-auto lg:h-screen border-b lg:border-r  bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] bg-size-[24px_24px] bg-fixed">
+            <aside className="flex flex-col flex-1 lg:sticky top-0 h-auto lg:h-screen border-b lg:border-r bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] bg-size-[20px_20px] bg-fixed">
 
                 <div className="bg-bg-primary border-b p-6 flex flex-wrap gap-4 justify-between items-center">
 
@@ -191,7 +179,7 @@ const Home = () => {
                         <button
                             disabled={downloading}
                             onClick={onDownloadBinary}
-                            className="bg-blue-500 px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-1.5"
+                            className="bg-blue-500 px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer select-none transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-blue-400 hover:scale-105 hover:shadow-[0_4px_14px_rgba(59,130,246,0.35)] active:scale-95 active:duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary motion-reduce:transition-none"
                         >
                             <FileDownIcon className="size-4" />
                             logo.img
@@ -199,7 +187,7 @@ const Home = () => {
                         <button
                             disabled={downloading}
                             onClick={onDownloadFlashableZip}
-                            className="bg-blue-500 px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-1.5"
+                            className="bg-blue-500 px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer select-none transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-blue-400 hover:scale-105 hover:shadow-[0_4px_14px_rgba(59,130,246,0.35)] active:scale-95 active:duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary motion-reduce:transition-none"
                         >
                             <FileArchiveIcon className="size-4" />
                             Flashable Zip
@@ -279,10 +267,10 @@ const Home = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6 p-6 w-full lg:w-100 auto-rows-min">
 
-                <h2 className="text-3xl font-semibold leading-6 col-span-1 sm:col-span-2 lg:col-span-1"> Presets </h2>
+                <h2 className="text-xl font-semibold leading-6 col-span-1 sm:col-span-2 lg:col-span-1"> Community Creations </h2>
 
                 {
-                    presets.map(
+                    community_creations.map(
                         ({ name, key, creator }) => (
                             <div
                                 key={key}
@@ -312,7 +300,7 @@ const Home = () => {
 
                                     <button
                                         onClick={() => loadPreset(key)}
-                                        className="bg-blue-500 px-4 py-2 rounded-full w-max text-xs mt-4"
+                                        className="bg-blue-500 px-4 py-2 rounded-full w-max text-xs mt-4 cursor-pointer select-none transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-blue-400 hover:scale-105 hover:shadow-[0_4px_14px_rgba(59,130,246,0.35)] active:scale-95 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary motion-reduce:transition-none"
                                     >
                                         Customize
                                     </button>
