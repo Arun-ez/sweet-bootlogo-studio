@@ -185,7 +185,7 @@ const Home = () => {
                             <div className="bg-bg-primary h-2 w-6.5 absolute left-0 bottom-2" ></div>
                         </div>
                         <div>
-                            <h1 className="font-medium"> Bootlogo Studio </h1>
+                            <h1 className="font-medium uppercase"> Bootlogo Studio </h1>
                             <p className="text-xs text-neutral-400"> Redmi Note 10 Pro / Pro Max </p>
                         </div>
                     </div>
