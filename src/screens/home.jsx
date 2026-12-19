@@ -312,7 +312,7 @@ const Home = () => {
 
                                     <button
                                         onClick={() => loadPreset(key)}
-                                        className="bg-blue-500 px-4 py-2 rounded-full w-max text-xs mt-4 cursor-pointer select-none transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-blue-400 hover:scale-105 hover:shadow-[0_4px_14px_rgba(59,130,246,0.35)] active:scale-95 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary motion-reduce:transition-none"
+                                        className="bg-blue-500 px-6 py-2 rounded-full w-max text-xs mt-4 cursor-pointer select-none transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-blue-400 hover:scale-105 hover:shadow-[0_4px_14px_rgba(59,130,246,0.35)] active:scale-95 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary motion-reduce:transition-none"
                                     >
                                         Apply
                                     </button>
