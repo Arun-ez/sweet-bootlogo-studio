@@ -5,8 +5,8 @@ export const community_creations = [
         creator: 'Studio'
     },
     {
-        name: 'Google',
-        key: 'google',
+        name: 'Google Wordmark',
+        key: 'google-wordmark',
         creator: 'ArunEz'
     }
 ]
