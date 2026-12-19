@@ -20,6 +20,8 @@ const Home = () => {
 
     const [loading, setLoading] = useState(true);
 
+    const [downloading, setDownloading] = useState(false);
+
     const previews = useMemo(
         () => (
             {
@@ -110,9 +112,11 @@ const Home = () => {
         input.click();
     }
 
-    const onGenerate = async () => {
+    const onDownloadBinary = async () => {
 
         try {
+            setDownloading(true);
+
             const blob = await SweetBootLogoEngine.generate(boot, fastboot);
 
             const url = URL.createObjectURL(blob);
@@ -128,8 +132,32 @@ const Home = () => {
             URL.revokeObjectURL(url);
 
         } catch (error) {
-
             alert(error.message);
+        } finally {
+            setDownloading(false);
+        }
+    }
+
+    const onDownloadFlashableZip = async () => {
+
+        try {
+            setDownloading(true);
+
+            const blob = await SweetBootLogoEngine.generate(boot, fastboot);
+
+            const file = new File(
+                [blob],
+                'logo.img',
+                {
+                    type: blob.type
+                }
+            );
+
+
+        } catch (error) {
+            alert(error.message);
+        } finally {
+            setDownloading(false);
         }
     }
 
@@ -193,12 +221,26 @@ const Home = () => {
                         </div>
                     </div>
                 </div>
+
+                <div>
+
+                </div>
                 <button
-                    onClick={onGenerate}
+                    disabled={downloading}
+                    onClick={onDownloadBinary}
                     className="bg-blue-500 px-4 py-1 rounded-2xl w-sm"
                 >
-                    Generate
+                    Download logo.img
                 </button>
+                <button
+                    disabled={downloading}
+                    onClick={onDownloadFlashableZip}
+                    className="bg-blue-500 px-4 py-1 rounded-2xl w-sm"
+                >
+                    Download flashbale zip
+                </button>
+
+
             </aside>
 
             <div className="flex flex-col gap-6 p-6 w-110">
