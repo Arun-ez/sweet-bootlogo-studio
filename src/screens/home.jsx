@@ -1,6 +1,7 @@
 import { AsciiReveal } from "ascii-reveal";
 import { useEffect, useMemo, useState } from "react";
 import { SweetBootLogoEngine } from "../services/sweet_bootlogo_engine";
+import { ImageDownIcon, ImagePlusIcon } from "lucide-react";
 
 const presets = [
     {
@@ -180,68 +181,97 @@ const Home = () => {
     return (
         <div className="mx-auto flex flex-col lg:flex-row">
 
-            <aside className="flex flex-col gap-6 flex-1 p-6 lg:sticky top-0 h-auto lg:h-screen border-b lg:border-r">
-                <div className="grid grid-cols-2 max-w-lg gap-6">
-                    <div className="flex flex-col gap-6 items-center">
-                        <AsciiReveal
-                            preset='terminal'
-                            duration='fast'
-                            loading={loading}
-                            className="border rounded-2xl md:rounded-3xl aspect-9/20 overflow-hidden"
-                            as={'div'}
-                        >
-                            <img
-                                src={previews?.boot}
-                                className="h-full w-full"
-                                alt="Boot Preview"
-                            />
-                        </AsciiReveal>
+            <aside className="flex flex-col flex-1 lg:sticky top-0 h-auto lg:h-screen border-b lg:border-r  bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] bg-size-[24px_24px] bg-fixed">
 
-                        <div className="flex items-center w-full gap-3">
-                            <button name={'boot'} onClick={pickImage} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Change </button>
-                            <button onClick={() => download(previews.boot, 'boot.bmp')} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Download </button>
-                        </div>
-                    </div>
+                <div className="bg-bg-primary border-b px-6 py-4 flex justify-between items-center">
 
-                    <div className="flex flex-col gap-6 items-center">
-                        <AsciiReveal
-                            preset='terminal'
-                            duration='fast'
-                            loading={loading}
-                            className="border rounded-2xl md:rounded-3xl aspect-9/20 overflow-hidden"
-                            as={'div'}
+                    <h1> Bootlogo Studio </h1>
+
+                    <div className="flex gap-3 items-center">
+                        <button
+                            disabled={downloading}
+                            onClick={onDownloadBinary}
+                            className="bg-blue-500 px-4 py-1.5 rounded-full text-sm"
                         >
-                            <img
-                                src={previews?.fastboot}
-                                className="h-full w-full"
-                                alt="Fastboot Preview"
-                            />
-                        </AsciiReveal>
-                        <div className="flex items-center w-full gap-3">
-                            <button name={'fastboot'} onClick={pickImage} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Change </button>
-                            <button onClick={() => download(previews.fastboot, 'fastboot.bmp')} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Download </button>
-                        </div>
+                            logo.img
+                        </button>
+                        <button
+                            disabled={downloading}
+                            onClick={onDownloadFlashableZip}
+                            className="bg-blue-500 px-4 py-1.5 rounded-full text-sm"
+                        >
+                            Flashable Zip
+                        </button>
                     </div>
                 </div>
 
-                <div>
+                <div className="flex justify-center items-center flex-1 w-full p-6">
+                    <div className="grid grid-cols-2 max-w-2xl gap-6">
+                        <div className="flex flex-col gap-6 items-center">
+                            <AsciiReveal
+                                preset='terminal'
+                                duration='fast'
+                                loading={loading}
+                                className="border rounded-2xl md:rounded-3xl aspect-9/20 overflow-hidden"
+                                as={'div'}
+                            >
+                                <img
+                                    src={previews?.boot}
+                                    className="h-full w-full"
+                                    alt="Boot Preview"
+                                />
+                            </AsciiReveal>
 
+                            <div className="flex justify-center items-center w-full gap-3">
+                                <button
+                                    name={'boot'}
+                                    onClick={pickImage}
+                                    className="bg-bg-secondary size-12 rounded-full flex justify-center items-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 hover:bg-neutral-700 hover:shadow-[0_6px_20px_rgba(0,0,0,0.3)] active:scale-90 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 cursor-pointer select-none"
+                                >
+                                    <ImagePlusIcon className="size-6 transition-transform duration-300 ease-out group-hover:rotate-6" />
+                                </button>
+                                <button
+                                    onClick={() => download(previews.boot, 'boot.bmp')}
+                                    className="bg-bg-secondary size-12 rounded-full flex justify-center items-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 hover:bg-neutral-700 hover:shadow-[0_6px_20px_rgba(0,0,0,0.3)] active:scale-90 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 cursor-pointer select-none"
+                                >
+                                    <ImageDownIcon className="size-6 transition-transform duration-300 ease-out group-hover:rotate-6" />
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="flex flex-col gap-6 items-center">
+                            <AsciiReveal
+                                preset='terminal'
+                                duration='fast'
+                                loading={loading}
+                                className="border rounded-2xl md:rounded-3xl aspect-9/20 overflow-hidden"
+                                as={'div'}
+                            >
+                                <img
+                                    src={previews?.fastboot}
+                                    className="h-full w-full"
+                                    alt="Fastboot Preview"
+                                />
+                            </AsciiReveal>
+                            <div className="flex justify-center items-center w-full gap-3">
+                                <button
+                                    name="fastboot"
+                                    onClick={pickImage}
+                                    className="bg-bg-secondary size-12 rounded-full flex justify-center items-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 hover:bg-neutral-700 hover:shadow-[0_6px_20px_rgba(0,0,0,0.3)] active:scale-90 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 cursor-pointer select-none"
+                                >
+                                    <ImagePlusIcon className="size-6 transition-transform duration-300 ease-out group-hover:rotate-6" />
+                                </button>
+                                <button
+                                    onClick={() => download(previews.fastboot, 'fastboot.bmp')}
+                                    className="bg-bg-secondary size-12 rounded-full flex justify-center items-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 hover:bg-neutral-700 hover:shadow-[0_6px_20px_rgba(0,0,0,0.3)] active:scale-90 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 cursor-pointer select-none"
+                                >
+                                    <ImageDownIcon className="size-6 transition-transform duration-300 ease-out group-hover:rotate-6" />
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <button
-                    disabled={downloading}
-                    onClick={onDownloadBinary}
-                    className="bg-blue-500 px-4 py-1 rounded-2xl w-sm"
-                >
-                    Download logo.img
-                </button>
-                <button
-                    disabled={downloading}
-                    onClick={onDownloadFlashableZip}
-                    className="bg-blue-500 px-4 py-1 rounded-2xl w-sm"
-                >
-                    Download flashbale zip
-                </button>
-
 
             </aside>
 
