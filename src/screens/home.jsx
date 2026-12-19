@@ -1,8 +1,9 @@
 import { AsciiReveal } from "ascii-reveal";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { community_creations } from "../data/community-creations";
 import { SweetBootLogoEngine } from "../services/sweet_bootlogo_engine";
 import { FileArchiveIcon, FileDownIcon, ImageDownIcon, ImagePlusIcon } from "lucide-react";
+import { toast } from "sonner";
 
 const Home = () => {
 
@@ -11,7 +12,8 @@ const Home = () => {
 
     const [loading, setLoading] = useState(true);
 
-    const [downloading, setDownloading] = useState(false);
+    const downloading = useRef(false);
+
 
     const previews = useMemo(
         () => (
@@ -105,51 +107,55 @@ const Home = () => {
 
     const onDownloadBinary = async () => {
 
-        try {
-            setDownloading(true);
+        if (downloading.current) return;
 
-            const blob = await SweetBootLogoEngine.generate(boot, fastboot);
+        downloading.current = true;
 
-            const url = URL.createObjectURL(blob);
-
-            const link = document.createElement("a");
-
-            link.href = url;
-
-            link.download = "logo.img";
-
-            link.click();
-
-            URL.revokeObjectURL(url);
-
-        } catch (error) {
-            alert(error.message);
-        } finally {
-            setDownloading(false);
-        }
-    }
+        toast.promise(
+            (async () => {
+                const blob = await SweetBootLogoEngine.generate(boot, fastboot);
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = "logo.img";
+                link.click();
+                URL.revokeObjectURL(url);
+            })(),
+            {
+                loading: "Generating...",
+                success: "Download started",
+                error: (error) => error.message || "Failed to generate",
+                finally: () => downloading.current = false
+            }
+        );
+    };
 
     const onDownloadFlashableZip = async () => {
 
-        try {
-            setDownloading(true);
+        if (downloading.current) return;
 
-            const blob = await SweetBootLogoEngine.generate(boot, fastboot);
+        downloading.current = true;
 
-            const file = new File(
-                [blob],
-                'logo.img',
-                {
-                    type: blob.type
-                }
-            );
+        toast.promise(
+            (async () => {
 
+                const blob = await SweetBootLogoEngine.generate(boot, fastboot);
 
-        } catch (error) {
-            alert(error.message);
-        } finally {
-            setDownloading(false);
-        }
+                const file = new File(
+                    [blob],
+                    'logo.img',
+                    {
+                        type: blob.type
+                    }
+                );
+            })(),
+            {
+                loading: "Generating...",
+                success: "Download started",
+                error: (error) => error.message || "Failed to generate",
+                finally: () => downloading.current = false
+            }
+        );
     }
 
     const download = (source, name) => {
@@ -186,7 +192,6 @@ const Home = () => {
 
                     <div className="flex gap-3 items-center">
                         <button
-                            disabled={downloading}
                             onClick={onDownloadBinary}
                             className="bg-blue-500 px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer select-none transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-blue-400 hover:scale-105 hover:shadow-[0_4px_14px_rgba(59,130,246,0.35)] active:scale-95 active:duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary motion-reduce:transition-none"
                         >
@@ -194,7 +199,6 @@ const Home = () => {
                             logo.img
                         </button>
                         <button
-                            disabled={downloading}
                             onClick={onDownloadFlashableZip}
                             className="bg-blue-500 px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer select-none transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-blue-400 hover:scale-105 hover:shadow-[0_4px_14px_rgba(59,130,246,0.35)] active:scale-95 active:duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary motion-reduce:transition-none"
                         >
