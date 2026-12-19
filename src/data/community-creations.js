@@ -1,6 +1,6 @@
 export const community_creations = [
     {
-        name: 'Default',
+        name: 'Xiaomi',
         key: 'default',
         creator: 'Studio'
     },
