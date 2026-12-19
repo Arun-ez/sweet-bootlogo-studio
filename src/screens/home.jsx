@@ -178,9 +178,9 @@ const Home = () => {
     )
 
     return (
-        <div className="mx-auto flex">
+        <div className="mx-auto flex flex-col lg:flex-row">
 
-            <aside className="flex flex-col gap-6 flex-1 p-6 sticky top-0 h-screen border-r">
+            <aside className="flex flex-col gap-6 flex-1 p-6 lg:sticky top-0 h-screen border-b lg:border-r">
                 <div className="flex gap-6">
                     <div className="flex flex-col gap-6 items-center">
                         <AsciiReveal
@@ -245,9 +245,9 @@ const Home = () => {
 
             </aside>
 
-            <div className="flex flex-col gap-6 p-6 w-100">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6 p-6 w-full lg:w-100 auto-rows-min">
 
-                <h2 className="text-3xl font-medium leading-6"> Presets </h2>
+                <h2 className="text-3xl font-medium leading-6 col-span-1 sm:col-span-2 lg:col-span-1"> Presets </h2>
 
                 {
                     presets.map(
