@@ -227,7 +227,7 @@ const Home = () => {
 
             <aside className="flex flex-col flex-1 lg:sticky top-0 h-auto lg:h-screen border-b lg:border-r bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] bg-size-[20px_20px] bg-fixed">
 
-                <div className="bg-bg-primary border-b p-6 flex flex-wrap gap-4 justify-between items-center">
+                <div className="bg-bg-primary border-b p-6 flex flex-wrap gap-6 justify-between items-center">
 
                     <div className="flex items-center gap-3">
                         <div className="size-10 bg-white rounded-full relative">
