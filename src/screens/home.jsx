@@ -5,11 +5,13 @@ import { SweetBootLogoEngine } from "../services/sweet_bootlogo_engine";
 const presets = [
     {
         name: 'Default',
-        key: 'default'
+        key: 'default',
+        creator: 'Studio'
     },
     {
         name: 'Google',
-        key: 'google'
+        key: 'google',
+        creator: 'ArunEz'
     }
 ]
 
@@ -178,7 +180,7 @@ const Home = () => {
     return (
         <div className="mx-auto flex">
 
-            <aside className="flex flex-col gap-6 flex-1 p-6 sticky top-0 h-screen">
+            <aside className="flex flex-col gap-6 flex-1 p-6 sticky top-0 h-screen border-r">
                 <div className="flex gap-6">
                     <div className="flex flex-col gap-6 items-center">
                         <AsciiReveal
@@ -243,29 +245,43 @@ const Home = () => {
 
             </aside>
 
-            <div className="flex flex-col gap-6 p-6 w-110">
+            <div className="flex flex-col gap-6 p-6 w-100">
 
-                <h2> Presets </h2>
+                <h2 className="text-3xl font-medium leading-6"> Presets </h2>
 
                 {
                     presets.map(
-                        ({ name, key }) => (
-                            <div className="bg-bg-secondary p-6 rounded-2xl flex flex-col gap-3">
-                                <h3> {name} </h3>
-                                <div className="grid grid-cols-2 gap-3">
+                        ({ name, key, creator }) => (
+                            <div className="bg-bg-secondary p-3 rounded-2xl flex gap-6">
+
+                                <div className="grid grid-cols-2 gap-1.5 flex-1/3">
                                     <img
                                         src={`/images/presets/${key}/boot.bmp`}
-                                        className="border aspect-9/20 rounded-2xl"
+                                        className="border aspect-9/20 rounded-lg"
                                         alt="Boot Preview"
                                     />
                                     <img
                                         src={`/images/presets/${key}/fastboot.bmp`}
-                                        className="border aspect-9/20 rounded-2xl"
+                                        className="border aspect-9/20 rounded-lg"
                                         alt="Boot Preview"
                                     />
                                 </div>
-                                <div className="flex gap-3 justify-center mt-3">
-                                    <button className="bg-blue-500 px-4 py-2 rounded-full w-max text-sm" onClick={() => loadPreset(key)} > Customize </button>
+                                <div className="flex-2/3">
+                                    <h3 className="font-medium truncate"> {name} </h3>
+
+                                    <p className="text-neutral-400 text-xs mt-1">
+                                        Created by{" "}
+                                        <span className="text-neutral-300 font-medium">
+                                            {creator}
+                                        </span>
+                                    </p>
+
+                                    <button
+                                        onClick={() => loadPreset(key)}
+                                        className="bg-blue-500 px-4 py-2 rounded-full w-max text-xs mt-4"
+                                    >
+                                        Customize
+                                    </button>
                                 </div>
                             </div>
                         )
