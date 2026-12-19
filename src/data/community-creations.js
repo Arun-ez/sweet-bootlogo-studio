@@ -1,7 +1,7 @@
 export const community_creations = [
     {
-        name: 'Xiaomi',
-        key: 'default',
+        name: 'Xiaomi Wordmark',
+        key: 'xiaomi-wordmark',
         creator: 'Studio'
     },
     {
