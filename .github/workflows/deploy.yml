@@ -1,0 +1,54 @@
+name: Automated Deployment
+
+run-name: > 
+  ${{ inputs.ref }}
+
+on:
+  push:
+    branches: [ production ]
+
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Release id"
+        required: false
+        type: string
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build
+        run: npm run build
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+
+      - name: Remove existing build artifacts
+        run: |
+          aws s3 rm s3://${{ secrets.S3_BUCKET_NAME }}/sweet-bootlogo-studio/ --recursive
+
+      - name: Upload build artifacts
+        run: |
+          aws s3 sync dist/ s3://${{ secrets.S3_BUCKET_NAME }}/sweet-bootlogo-studio/
+
+      - name: Invalidate CloudFront
+        run: |
+          aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_DIST_ID }} --paths "/*"
