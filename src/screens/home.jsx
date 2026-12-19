@@ -191,6 +191,7 @@ const Home = () => {
 
                     <div className="flex gap-3 items-center">
                         <button
+                            title="Download logo.img file"
                             onClick={onDownloadBinary}
                             className="bg-blue-500 px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer select-none transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-blue-400 hover:scale-105 hover:shadow-[0_4px_14px_rgba(59,130,246,0.35)] active:scale-95 active:duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary motion-reduce:transition-none"
                         >
@@ -198,6 +199,7 @@ const Home = () => {
                             logo.img
                         </button>
                         <button
+                            title="Download flashable zip package"
                             onClick={onDownloadFlashableZip}
                             className="bg-blue-500 px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer select-none transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-blue-400 hover:scale-105 hover:shadow-[0_4px_14px_rgba(59,130,246,0.35)] active:scale-95 active:duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary motion-reduce:transition-none"
                         >
@@ -228,11 +230,13 @@ const Home = () => {
                                 <button
                                     name={'boot'}
                                     onClick={pickImage}
+                                    title="Select Boot Logo Image"
                                     className="bg-bg-secondary size-12 rounded-full flex justify-center items-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 hover:bg-neutral-700 hover:shadow-[0_6px_20px_rgba(0,0,0,0.3)] active:scale-90 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 cursor-pointer select-none"
                                 >
                                     <ImagePlusIcon className="size-6 transition-transform duration-300 ease-out group-hover:rotate-6" />
                                 </button>
                                 <button
+                                    title="Download Boot Logo Image"
                                     onClick={() => download(previews.boot, 'boot.bmp')}
                                     className="bg-bg-secondary size-12 rounded-full flex justify-center items-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 hover:bg-neutral-700 hover:shadow-[0_6px_20px_rgba(0,0,0,0.3)] active:scale-90 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 cursor-pointer select-none"
                                 >
@@ -258,12 +262,14 @@ const Home = () => {
                             <div className="flex justify-center items-center w-full gap-3">
                                 <button
                                     name="fastboot"
+                                    title="Select Fastboot Logo Image"
                                     onClick={pickImage}
                                     className="bg-bg-secondary size-12 rounded-full flex justify-center items-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 hover:bg-neutral-700 hover:shadow-[0_6px_20px_rgba(0,0,0,0.3)] active:scale-90 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 cursor-pointer select-none"
                                 >
                                     <ImagePlusIcon className="size-6 transition-transform duration-300 ease-out group-hover:rotate-6" />
                                 </button>
                                 <button
+                                    title="Download Fastboot Logo Image"
                                     onClick={() => download(previews.fastboot, 'fastboot.bmp')}
                                     className="bg-bg-secondary size-12 rounded-full flex justify-center items-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 hover:bg-neutral-700 hover:shadow-[0_6px_20px_rgba(0,0,0,0.3)] active:scale-90 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 cursor-pointer select-none"
                                 >
@@ -311,6 +317,7 @@ const Home = () => {
                                     </p>
 
                                     <button
+                                        title="Apply this design"
                                         onClick={() => loadPreset(key)}
                                         className="bg-blue-500 px-6 py-2 rounded-full w-max text-xs mt-4 cursor-pointer select-none transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-blue-400 hover:scale-105 hover:shadow-[0_4px_14px_rgba(59,130,246,0.35)] active:scale-95 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary motion-reduce:transition-none"
                                     >
