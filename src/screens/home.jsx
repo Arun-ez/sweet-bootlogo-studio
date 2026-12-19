@@ -118,15 +118,26 @@ const Home = () => {
             const url = URL.createObjectURL(blob);
 
             const link = document.createElement("a");
+
             link.href = url;
+
             link.download = "logo.img";
+
             link.click();
 
             URL.revokeObjectURL(url);
+
         } catch (error) {
-            console.error(error);
+
             alert(error.message);
         }
+    }
+
+    const download = (source, name) => {
+        const link = document.createElement("a");
+        link.href = source;
+        link.download = name;
+        link.click();
     }
 
     useEffect(
@@ -153,7 +164,10 @@ const Home = () => {
                         />
                     </AsciiReveal>
 
-                    <button name={'boot'} onClick={pickImage} className="bg-blue-500 px-4 py-1 rounded-2xl"> Change </button>
+                    <div className="flex items-center w-full gap-3">
+                        <button name={'boot'} onClick={pickImage} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Change </button>
+                        <button onClick={() => download(previews.boot, 'boot.bmp')} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Download </button>
+                    </div>
                 </div>
 
                 <div className="flex flex-col gap-6 items-center">
@@ -168,9 +182,14 @@ const Home = () => {
                             alt="Fastboot Preview"
                         />
                     </AsciiReveal>
-                    <button name={'fastboot'} onClick={pickImage} className="bg-blue-500 px-4 py-1 rounded-2xl"> Change </button>
+                    <div className="flex items-center w-full gap-3">
+                        <button name={'fastboot'} onClick={pickImage} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Change </button>
+                        <button onClick={() => download(previews.fastboot, 'fastboot.bmp')} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Download </button>
+                    </div>
                 </div>
             </section>
+
+            <br />
 
             <section className="flex flex-col gap-6">
 
