@@ -271,6 +271,7 @@ const Home = () => {
                                 as={'div'}
                             >
                                 <img
+                                    loading='lazy'
                                     src={previews?.boot}
                                     className="h-full w-full"
                                     alt="Boot Preview"
@@ -305,6 +306,7 @@ const Home = () => {
                                 as={'div'}
                             >
                                 <img
+                                    loading='lazy'
                                     src={previews?.fastboot}
                                     className="h-full w-full"
                                     alt="Fastboot Preview"
@@ -353,11 +355,13 @@ const Home = () => {
                             >
                                 <div className="grid grid-cols-2 gap-1.5 flex-1/3">
                                     <img
+                                        loading='lazy'
                                         src={`/images/presets/${key}/boot.bmp`}
                                         className="border aspect-9/20 rounded-lg"
                                         alt="Boot Preview"
                                     />
                                     <img
+                                        loading='lazy'
                                         src={`/images/presets/${key}/fastboot.bmp`}
                                         className="border aspect-9/20 rounded-lg"
                                         alt="Boot Preview"
