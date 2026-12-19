@@ -14,12 +14,11 @@ const Home = () => {
 
     const downloading = useRef(false);
 
-
     const previews = useMemo(
         () => (
             {
-                boot: boot ? URL.createObjectURL(boot) : undefined,
-                fastboot: fastboot ? URL.createObjectURL(fastboot) : undefined
+                boot: boot ? URL.createObjectURL(boot) : '/images/presets/default/boot.bmp',
+                fastboot: fastboot ? URL.createObjectURL(fastboot) : '/images/presets/default/fastboot.bmp'
             }
         ),
         [
