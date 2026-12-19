@@ -184,8 +184,6 @@ const Home = () => {
                         </div>
                     </div>
 
-
-
                     <div className="flex gap-3 items-center">
                         <button
                             disabled={downloading}
