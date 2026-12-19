@@ -23,8 +23,8 @@ const Home = () => {
     const previews = useMemo(
         () => (
             {
-                boot: boot ? URL.createObjectURL(boot) : '/images/presets/default/boot.bmp',
-                fastboot: fastboot ? URL.createObjectURL(fastboot) : '/images/presets/default/fastboot.bmp'
+                boot: boot ? URL.createObjectURL(boot) : undefined,
+                fastboot: fastboot ? URL.createObjectURL(fastboot) : undefined
             }
         ),
         [
@@ -148,63 +148,88 @@ const Home = () => {
     )
 
     return (
-        <div className="max-w-7xl mx-auto p-6 flex flex-col gap-6">
+        <div className="mx-auto flex">
 
-            <section className="flex gap-6">
-                <div className="flex flex-col gap-6 items-center">
-                    <AsciiReveal
-                        preset='terminal'
-                        duration='fast'
-                        loading={loading}
-                    >
-                        <img
-                            src={previews?.boot}
-                            className="border aspect-9/20 w-64 rounded-2xl md:rounded-3xl"
-                            alt="Boot Preview"
-                        />
-                    </AsciiReveal>
+            <aside className="flex flex-col gap-6 flex-1 p-6 sticky top-0 h-screen">
+                <div className="flex gap-6">
+                    <div className="flex flex-col gap-6 items-center">
+                        <AsciiReveal
+                            preset='terminal'
+                            duration='fast'
+                            loading={loading}
+                            className="border rounded-2xl md:rounded-3xl aspect-9/20 w-64 overflow-hidden"
+                            as={'div'}
+                        >
+                            <img
+                                src={previews?.boot}
+                                className="h-full w-full"
+                                alt="Boot Preview"
+                            />
+                        </AsciiReveal>
 
-                    <div className="flex items-center w-full gap-3">
-                        <button name={'boot'} onClick={pickImage} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Change </button>
-                        <button onClick={() => download(previews.boot, 'boot.bmp')} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Download </button>
+                        <div className="flex items-center w-full gap-3">
+                            <button name={'boot'} onClick={pickImage} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Change </button>
+                            <button onClick={() => download(previews.boot, 'boot.bmp')} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Download </button>
+                        </div>
+                    </div>
+
+                    <div className="flex flex-col gap-6 items-center">
+                        <AsciiReveal
+                            preset='terminal'
+                            duration='fast'
+                            loading={loading}
+                            className="border rounded-2xl md:rounded-3xl aspect-9/20 w-64 overflow-hidden"
+                            as={'div'}
+                        >
+                            <img
+                                src={previews?.fastboot}
+                                className="h-full w-full"
+                                alt="Fastboot Preview"
+                            />
+                        </AsciiReveal>
+                        <div className="flex items-center w-full gap-3">
+                            <button name={'fastboot'} onClick={pickImage} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Change </button>
+                            <button onClick={() => download(previews.fastboot, 'fastboot.bmp')} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Download </button>
+                        </div>
                     </div>
                 </div>
+                <button
+                    onClick={onGenerate}
+                    className="bg-blue-500 px-4 py-1 rounded-2xl w-sm"
+                >
+                    Generate
+                </button>
+            </aside>
 
-                <div className="flex flex-col gap-6 items-center">
-                    <AsciiReveal
-                        preset='terminal'
-                        duration='fast'
-                        loading={loading}
-                    >
-                        <img
-                            src={previews?.fastboot}
-                            className="border aspect-9/20 w-64 rounded-2xl md:rounded-3xl"
-                            alt="Fastboot Preview"
-                        />
-                    </AsciiReveal>
-                    <div className="flex items-center w-full gap-3">
-                        <button name={'fastboot'} onClick={pickImage} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Change </button>
-                        <button onClick={() => download(previews.fastboot, 'fastboot.bmp')} className="bg-blue-500 px-4 py-1 rounded-2xl w-full"> Download </button>
-                    </div>
-                </div>
-            </section>
+            <div className="flex flex-col gap-6 p-6 w-110">
 
-            <br />
-
-            <section className="flex flex-col gap-6">
+                <h2> Presets </h2>
 
                 {
                     presets.map(
                         ({ name, key }) => (
-                            <button className="bg-blue-500 px-4 py-1 rounded-2xl w-max" onClick={() => loadPreset(key)} > {name} </button>
+                            <div className="bg-bg-secondary p-6 rounded-2xl flex flex-col gap-3">
+                                <h3> {name} </h3>
+                                <div className="grid grid-cols-2 gap-3">
+                                    <img
+                                        src={`/images/presets/${key}/boot.bmp`}
+                                        className="border aspect-9/20 rounded-2xl"
+                                        alt="Boot Preview"
+                                    />
+                                    <img
+                                        src={`/images/presets/${key}/fastboot.bmp`}
+                                        className="border aspect-9/20 rounded-2xl"
+                                        alt="Boot Preview"
+                                    />
+                                </div>
+                                <div className="flex gap-3 justify-center mt-3">
+                                    <button className="bg-blue-500 px-4 py-2 rounded-full w-max text-sm" onClick={() => loadPreset(key)} > Customize </button>
+                                </div>
+                            </div>
                         )
                     )
                 }
-
-                <button name={'fastboot'} onClick={onGenerate} className="bg-blue-500 px-4 py-1 rounded-2xl w-sm"> Generate </button>
-            </section>
-
-
+            </div>
 
         </div>
     )
