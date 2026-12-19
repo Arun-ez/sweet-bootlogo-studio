@@ -76,7 +76,9 @@ const Home = () => {
         }
     }
 
-    const pickImage = ({ target: { name } }) => {
+    const pickImage = (name) => {
+
+        if (!name) return;
 
         const input = document.createElement('input');
 
@@ -90,15 +92,37 @@ const Home = () => {
             const file = files[0];
 
             if (file.type !== 'image/bmp') {
-                alert('Please select a valid BMP image.');
+                toast.error('Please select a valid BMP image.');
                 return;
             }
 
-            if (name == 'boot') {
-                setBoot(file);
-            } else {
-                setFastboot(file);
-            }
+            const image = new Image();
+            const url = URL.createObjectURL(file);
+
+            image.onload = () => {
+
+                URL.revokeObjectURL(url);
+
+                if (image.width !== 1080 || image.height !== 2400) {
+                    toast.error(
+                        `Invalid dimensions. Expected 1080 × 2400, got ${image.width} × ${image.height}.`
+                    );
+                    return;
+                }
+
+                if (name === 'boot') {
+                    setBoot(file);
+                } else {
+                    setFastboot(file);
+                }
+            };
+
+            image.onerror = () => {
+                URL.revokeObjectURL(url);
+                toast.error('Unable to read the BMP image.');
+            };
+
+            image.src = url;
         }
 
         input.click();
@@ -229,7 +253,7 @@ const Home = () => {
                             <div className="flex justify-center items-center w-full gap-3">
                                 <button
                                     name={'boot'}
-                                    onClick={pickImage}
+                                    onClick={() => pickImage('boot')}
                                     title="Select Boot Logo Image"
                                     className="bg-bg-secondary size-12 rounded-full flex justify-center items-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 hover:bg-neutral-700 hover:shadow-[0_6px_20px_rgba(0,0,0,0.3)] active:scale-90 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 cursor-pointer select-none"
                                 >
@@ -263,7 +287,7 @@ const Home = () => {
                                 <button
                                     name="fastboot"
                                     title="Select Fastboot Logo Image"
-                                    onClick={pickImage}
+                                    onClick={() => pickImage('fastboot')}
                                     className="bg-bg-secondary size-12 rounded-full flex justify-center items-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 hover:bg-neutral-700 hover:shadow-[0_6px_20px_rgba(0,0,0,0.3)] active:scale-90 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 cursor-pointer select-none"
                                 >
                                     <ImagePlusIcon className="size-6 transition-transform duration-300 ease-out group-hover:rotate-6" />
