@@ -105,7 +105,7 @@ const Home = () => {
 
                 if (image.width !== SweetBootLogoEngine.CONFIG.WIDTH || image.height !== SweetBootLogoEngine.CONFIG.HEIGHT) {
                     toast.error(
-                        `Invalid dimensions. Expected ${SweetBootLogoEngine.CONFIG.WIDTH} × ${SweetBootLogoEngine.CONFIG.HEIGHT}, got ${image.width} × ${image.height}.`
+                        `Invalid dimensions. Expected ${SweetBootLogoEngine.CONFIG.WIDTH}×${SweetBootLogoEngine.CONFIG.HEIGHT}, got ${image.width}×${image.height}.`
                     );
                     return;
                 }
