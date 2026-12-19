@@ -173,7 +173,18 @@ const Home = () => {
 
                 <div className="bg-bg-primary border-b p-6 flex flex-wrap gap-4 justify-between items-center">
 
-                    <h1> Bootlogo Studio </h1>
+                    <div className="flex items-center gap-3">
+                        <div className="size-10 bg-white rounded-full relative">
+                            <div className="bg-bg-primary h-2 w-6.5 absolute right-0 top-2" ></div>
+                            <div className="bg-bg-primary h-2 w-6.5 absolute left-0 bottom-2" ></div>
+                        </div>
+                        <div>
+                            <h1 className="font-medium"> Bootlogo Studio </h1>
+                            <p className="text-xs text-neutral-400"> Redmi Note 10 Pro / Pro Max </p>
+                        </div>
+                    </div>
+
+
 
                     <div className="flex gap-3 items-center">
                         <button
