@@ -225,7 +225,7 @@ const Home = () => {
     return (
         <div className="flex flex-col lg:flex-row">
 
-            <aside className="flex flex-col flex-1 lg:sticky top-0 h-auto lg:h-screen border-b lg:border-r bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] bg-size-[20px_20px] bg-fixed">
+            <aside className="flex flex-col flex-1 lg:sticky top-0 h-auto lg:h-screen border-b lg:border-r bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] bg-size-[20px_20px] bg-fixed overflow-auto">
 
                 <div className="bg-bg-primary border-b p-6 flex flex-wrap gap-6 justify-between items-center">
 
