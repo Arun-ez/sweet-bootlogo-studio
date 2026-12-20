@@ -1,35 +1,5 @@
 # Sweet Bootlogo Studio
-
-```{=html}
-<p align="center">
-```
-`<strong>`{=html}Customize your Xiaomi boot logo with your own
-artwork.`</strong>`{=html}
-```{=html}
-</p>
-```
-```{=html}
-<p align="center">
-```
-A browser-based boot logo generator for compatible Xiaomi Redmi Note 10
-Pro family devices.
-```{=html}
-</p>
-```
-```{=html}
-<p align="center">
-```
-`<a href="https://sweet-bootlogo-studio.arunshaw.in/">`{=html}Live
-Demo`</a>`{=html} ·
-`<a href="https://github.com/Arun-ez/sweet-bootlogo-studio">`{=html}Source
-Code`</a>`{=html} ·
-`<a href="https://github.com/Arun-ez/sweet-bootlogo-studio/issues">`{=html}Report
-an Issue`</a>`{=html}
-```{=html}
-</p>
-```
-
-------------------------------------------------------------------------
+A browser-based boot logo generator for Xiaomi Redmi Note 10 Pro / Pro Max
 
 ## Overview
 
@@ -71,13 +41,9 @@ create ZIP archives.
 The exact set of presets and UI options may change as the project
 evolves.
 
-## Screenshots
+## Interface
 
-Add screenshots of the current application here. For example:
-
-``` md
-![Sweet Bootlogo Studio interface](docs/screenshots/home.png)
-```
+![Sweet Bootlogo Studio interface](https://sweet-bootlogo-studio.arunshaw.in/og-image.png)
 
 You can create a `docs/screenshots/` directory and place screenshots
 there.
@@ -86,7 +52,7 @@ there.
 
 Use the hosted version:
 
-**https://sweet-bootlogo-studio.arunshaw.in/**
+**https://sweet-bootlogo-studio.arunshaw.in**
 
 The live application is the easiest way to use the tool without setting
 up a development environment.
@@ -217,7 +183,7 @@ npm run dev
 Vite will print a local URL in the terminal, usually:
 
 ``` text
-http://localhost:5173/
+http://localhost:5173
 ```
 
 Open that address in your browser. Changes to the source files will be
@@ -651,11 +617,3 @@ If you find this project useful, consider starring the repository and
 sharing feedback through GitHub Issues.
 
 ------------------------------------------------------------------------
-
-```{=html}
-<p align="center">
-```
-Made with care for the Xiaomi customization community.
-```{=html}
-</p>
-```
